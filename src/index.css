@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'B612', system-ui, sans-serif;
+  --font-mono: 'B612 Mono', ui-monospace, monospace;
+  --color-night: #060b16;
+  --color-well: #081020;
+  --color-hull: #0b1526;
+  --color-raised: #11203a;
+  --color-seam: #1a2b48;
+  --color-edge: #2c4369;
+  --color-ink: #e8eef8;
+  --color-soft: #a9b9d4;
+  --color-dim: #8397b8;
+  --color-electric: #4a90ff;
+  --color-cyan: #35d0e6;
+  --color-good: #34c77b;
+  --color-warn: #f2b632;
+  --color-serious: #f5813f;
+  --color-crit: #f7626a;
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.3125rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.375rem;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply bg-night text-ink font-sans text-base antialiased;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  button, [role='button'], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
+  ::selection { background: #24549e; }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-edge) transparent; }
+  dialog { color: inherit; max-width: none; max-height: none; }
+  dialog::backdrop { background: rgb(3 7 15 / 0.72); }
+}
+
+/* Instrument console: panels share hairline seams rather than floating as cards. */
+@utility console { @apply grid gap-px bg-seam border-y border-seam; }
+@utility stack {
+  @apply flex min-w-0 flex-col gap-px bg-seam;
+  & > :last-child { flex: 1 1 auto; }
+}
+@utility field {
+  @apply w-full rounded-[3px] border border-edge bg-well px-2.5 py-1.5 text-sm text-ink placeholder:text-dim hover:border-dim;
+}
+@utility hatch {
+  background-image: repeating-linear-gradient(135deg, rgb(242 182 50 / 0.34) 0 2px, transparent 2px 6px);
+}
+
+.leaflet-container { background: #081222; font-family: var(--font-sans); outline-offset: -2px; }
+.leaflet-container .leaflet-control-attribution { background: rgb(6 11 22 / 0.78); color: var(--color-dim); font-size: 10px; }
+.leaflet-container .leaflet-control-attribution a { color: var(--color-soft); }
+.leaflet-bar a, .leaflet-bar a:hover { background: var(--color-hull); color: var(--color-ink); border-color: var(--color-edge); }
+.leaflet-bar a.leaflet-disabled { background: var(--color-well); color: var(--color-dim); }
+.leaflet-touch .leaflet-bar { border: 1px solid var(--color-edge); }
+.map-street .leaflet-tile-pane { filter: invert(1) hue-rotate(185deg) brightness(0.8) contrast(0.95) saturate(0.6); }
+.map-satellite .leaflet-tile-pane { filter: brightness(0.72) saturate(0.85); }
+.map-label { color: var(--color-dim); font-size: 11px; white-space: nowrap; }
+
+.slider { appearance: none; background: transparent; height: 20px; cursor: pointer; }
+.slider::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--color-edge); }
+.slider::-moz-range-track { height: 4px; border-radius: 2px; background: var(--color-edge); }
+.slider::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--color-electric); border: 3px solid var(--color-night); box-shadow: 0 0 0 1px var(--color-electric); }
+.slider::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--color-electric); border: 3px solid var(--color-night); box-shadow: 0 0 0 1px var(--color-electric); }
+
+@keyframes level-change { 0% { transform: scale(0.96); opacity: 0.2; } 100% { transform: none; opacity: 1; } }
+.level-change { animation: level-change 0.45s cubic-bezier(0.2, 0.9, 0.3, 1); }
+@keyframes ping-once { 0% { box-shadow: 0 0 0 0 var(--ring); } 100% { box-shadow: 0 0 0 16px transparent; } }
+.ping-once { animation: ping-once 1s ease-out 2; }
+@keyframes drawer { from { transform: translateX(24px); opacity: 0; } }
+.drawer { animation: drawer 0.2s ease-out; }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.trace { stroke-dasharray: 1; animation: trace 0.45s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
